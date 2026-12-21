@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom2</title>
+    <style>
+        #main {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100px;
+            height: 220px;
+            padding: 10px;
+            background-color: black;
+            border-radius: 20px;
+        }
+        #main > div {
+            flex: 1;
+            border-radius: 50%;
+            opacity: 0.25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .red { background-color: red; }
+        .yellow { background-color: yellow; }
+        .green { background-color: green; }
+        
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="traffic"></div>
+        <div class="traffic"></div>
+        <div class="traffic"></div>
+    </div>
+
+    <script>
+       const red = document.querySelectorAll(".traffic")[0];
+		const yellow = document.querySelectorAll(".traffic")[1];
+		const green = document.querySelectorAll(".traffic")[2];
+
+		function start() {
+			green.classList.remove("green");
+			red.classList.add("red");
+
+			setTimeout(function () {
+				red.classList.remove("red");
+				yellow.classList.add("yellow");
+				setTimeout(function () {
+					yellow.classList.remove("yellow");
+					green.classList.add("green");
+					setTimeout(start, 3000)
+				}, 2000)
+			}, 3000);
+		}
+		start();
+    </script>
+</body>
+</html>
